@@ -1,0 +1,16 @@
+name: Dependabot auto-approve
+on: pull_request
+permissions:
+  pull-requests: write
+  contents: write
+  packages: read
+jobs:
+  dependabot-approve:
+    uses: PepperDash-Products/shared-workflows/.github/workflows/dependabot-approve.yml@main
+    permissions:
+      pull-requests: write
+      contents: write
+      packages: read
+    secrets: inherit
+    with:
+      enable-auto-merge: true
